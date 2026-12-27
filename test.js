@@ -107,6 +107,19 @@ test("Mixed Checking CSV + Credit Card XML QFX cross-file payment netting", () =
   assert.strictEqual(res.recurringBills.length, 1);
 });
 
+test("3-calendar-day boundary pairing across CSV + OFX (local noon normalization)", () => {
+  const csv = "Date,Description,Amount\n10/23/2026,AMEX EPAYMENT ACH PMT,-410.00";
+  const ofx = "<OFX><CREDITCARDMSGSRSV1><CCSTMTTRNRS><CCSTMTRS><CURDEF>USD<BANKTRANLIST>"
+    + "<STMTTRN><TRNTYPE>PAYMENT<DTPOSTED>20261020<TRNAMT>410.00<NAME>AUTOPAY PAYMENT - THANK YOU</STMTTRN>"
+    + "</BANKTRANLIST></CCSTMTRS></CCSTMTTRNRS></CREDITCARDMSGSRSV1></OFX>";
+
+  const res = A.analyzeStatements([
+    { id: "c3", name: "Checking.csv", text: csv },
+    { id: "q3", name: "Card.qfx", text: ofx }
+  ]);
+  assert.strictEqual(res.excludedTxns.length, 2, "3-calendar-day CSV+OFX payment pair must net without 12h skew");
+});
+
 test("CSV formula injection sanitization on cleaned export", () => {
   assert.strictEqual(A.sanitizeCSVCell("=HYPERLINK(\"http://evil\")").startsWith("\"'="), true);
   assert.strictEqual(A.sanitizeCSVCell("  +cmd|'/C calc'!A0").startsWith("'  +"), true);

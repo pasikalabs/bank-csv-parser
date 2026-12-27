@@ -576,7 +576,7 @@
     var mo = parseInt(m[2], 10);
     var d = parseInt(m[3], 10);
     if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
-    var dt = new Date(y, mo - 1, d);
+    var dt = new Date(y, mo - 1, d, 12, 0, 0, 0);
     if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
     return dt;
   }

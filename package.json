@@ -1,0 +1,21 @@
+{
+  "name": "bank-csv-parser",
+  "version": "1.0.0",
+  "description": "Zero-dependency browser and Node parser for US & Canadian bank CSV, OFX, and QFX statements. Handles credit card sign inversion, cross-file payment netting, refund matching, and recurring bill detection.",
+  "main": "analyzer.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "bank-statement",
+    "csv",
+    "ofx",
+    "qfx",
+    "personal-finance",
+    "privacy",
+    "browser-local"
+  ],
+  "homepage": "https://babloapp.com/tools/bank-statement-analyzer/",
+  "author": "Pasika Labs <hello@pasikalabs.com>",
+  "license": "MIT"
+}
